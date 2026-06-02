@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "bot"
+version = "0.1.0"
+description = ""
+authors = ["Natan Rodrigues <natanrce@proton.me>"]
+license = "MIT"
+readme = "README.md"
+
+packages = [{include = "src"}]
+
+[tool.poetry.scripts]
+bot = "src.main:main"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+nextcord = "^3.2.0"
+intelx = "^0.8.1"
+pydantic-settings = "^2.0"
+pydantic = "^2.13.4"
+python-dotenv = "^1.2.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
