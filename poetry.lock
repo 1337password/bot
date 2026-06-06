@@ -180,13 +180,13 @@ files = [
 
 [[package]]
 name = "attrs"
-version = "26.1.0"
+version = "25.4.0"
 description = "Classes Without Boilerplate"
 optional = false
 python-versions = ">=3.9"
 files = [
-    {file = "attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"},
-    {file = "attrs-26.1.0.tar.gz", hash = "sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"},
+    {file = "attrs-25.4.0-py3-none-any.whl", hash = "sha256:adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373"},
+    {file = "attrs-25.4.0.tar.gz", hash = "sha256:16d5969b87f0859ef33a48b35d55ac1be6e42ae49d5e853b597db70c35c57e11"},
 ]
 
 [[package]]
@@ -534,6 +534,20 @@ files = [
     {file = "frozenlist-1.8.0-py3-none-any.whl", hash = "sha256:0c18a16eab41e82c295618a77502e17b195883241c563b00f0aa5106fc4eaa0d"},
     {file = "frozenlist-1.8.0.tar.gz", hash = "sha256:3ede829ed8d842f6cd48fc7081d7a41001a56f1f38603f9d49bf3020d59a31ad"},
 ]
+
+[[package]]
+name = "function-cooldowns"
+version = "2.2.0"
+description = "A simplistic decorator based approach to rate limiting function calls."
+optional = false
+python-versions = "<4.0,>=3.10"
+files = [
+    {file = "function_cooldowns-2.2.0-py3-none-any.whl", hash = "sha256:91cabb1051c76748f7970bf7b979e17a89f2f8fdf505bc2b45f62d7d277debcc"},
+    {file = "function_cooldowns-2.2.0.tar.gz", hash = "sha256:b9c9ed1dc4e4b5f4b0c90bf945f521db98622148cba69aa6f6ff1bb707ca703d"},
+]
+
+[package.dependencies]
+attrs = ">=25.1.0,<26.0.0"
 
 [[package]]
 name = "idna"
@@ -1287,4 +1301,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.12"
-content-hash = "7bd82b01fc967964399670dbcc1abc9ba518f2d5ea6462d6356be6e2a7be09a0"
+content-hash = "ec7d720fba73af2a3033f60ab9b5a6310096f0a6ea5fec8609bce90e1a0b595c"
