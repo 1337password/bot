@@ -15,6 +15,8 @@ poetry run bot        # runs src.main:main
 
 Copy `.env.example` to `.env` and fill in all required values before running.
 
+There are no tests and no linter configured in this project.
+
 ## Environment Variables
 
 All vars are validated at startup via `src/config.py` (pydantic-settings). The bot exits immediately with a descriptive error if any are missing.
@@ -31,7 +33,7 @@ All vars are validated at startup via `src/config.py` (pydantic-settings). The b
 
 ### Entry point flow
 
-`src/main.py` creates the `commands.Bot` instance, registers the global `on_application_command_error` handler (which surfaces `CheckFailure` messages as ephemeral replies), then calls `bot.load_extension('src.cogs.intelx')` and `bot.run(settings.discord_token)`.
+`src/main.py` creates the `commands.Bot` instance, registers the global `on_application_command_error` handler (which surfaces `CheckFailure` and `CallableOnCooldown` errors as ephemeral replies), then calls `bot.load_extension('src.cogs.intelx')` and `bot.run(settings.discord_token)`.
 
 ### Config (`src/config.py`)
 
@@ -41,16 +43,21 @@ Exports a single `settings` singleton of type `Settings(BaseSettings)`. Import i
 
 Single cog `Intelx` with three slash commands:
 
-- **`/download did:<DID>`** — The main command. Restricted to `INTELX_CHANNEL_ID` via `@application_checks.check(in_whitelisted_channel)`. Flow:
+- **`/download did:<DID>`** — The main command. Restricted to `INTELX_CHANNEL_ID` via `@application_checks.check(in_whitelisted_channel)` and rate-limited to one use per 300 seconds per user via `@cooldowns.cooldown(1, 300, cooldowns.SlashBucket.author)`. Flow:
   1. Sends a loading message (ephemeral).
   2. Calls `free_key.INTEL_SEARCH(uuid)` + `INTEL_SEARCH_RESULT(...)` to resolve the DID into file metadata (type, bucket, name).
-  3. Calls `research_key.FILE_READ(...)` to download the file into a `NamedTemporaryFile`.
-  4. Edits the loading message with the file as an ephemeral attachment.
-  5. Calls `log_message(...)` to send a log embed + the same file to `LOG_CHANNEL_ID`.
+  3. If no records are returned, edits the loading message with `FILE_NOT_FOUND_MESSAGE` and attaches an `ObtainDIDView` button, then returns early.
+  4. Calls `research_key.FILE_READ(...)` to download the file into a `NamedTemporaryFile` (created with `delete_on_close=False` so it can be read twice — once for the user reply and once for the log).
+  5. Edits the loading message with the file as an ephemeral attachment.
+  6. Calls `log_message(...)` to send a log embed + the same file to `LOG_CHANNEL_ID`.
 
 - **`/how_to_obtain_did [mention]`** — Explains how to find a DID on intelx.io. If `mention` is provided, the reply is public and tags the user; otherwise it is ephemeral.
 
-- **`/balance`** — Owner-only stub (defers, no response yet).
+- **`/balance`** — Owner-only stub. Defers ephemerally but sends no response; not yet implemented.
+
+### UI Components
+
+`ObtainDIDView` is a persistent `nextcord.ui.View` (no timeout) with a single button that sends `HOW_TO_OBTAIN_DID_MESSAGE` ephemerally. It is attached to "file not found" responses from `/download`.
 
 ### Two IntelX clients
 
